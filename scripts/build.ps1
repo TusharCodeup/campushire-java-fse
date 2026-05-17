@@ -1,16 +1,24 @@
 $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-$out = Join-Path $root "out"
-$sourceRoot = Join-Path $root "src\main\java"
 
-if (Test-Path $out) {
-    Remove-Item $out -Recurse -Force
+if (-not (Get-Command mvn -ErrorAction SilentlyContinue)) {
+    throw "Maven is required for this Spring Boot version. Install Maven, then run this script again."
 }
-New-Item -ItemType Directory -Force -Path $out | Out-Null
 
-$sources = Get-ChildItem -Path $sourceRoot -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-javac --add-modules jdk.httpserver -d $out $sources
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
+    throw "Node.js/npm is required for the React frontend."
+}
 
-Write-Host "Build completed. Classes written to $out"
+Push-Location $root
+mvn clean package
+Pop-Location
 
+Push-Location (Join-Path $root "frontend")
+if (-not (Test-Path "node_modules")) {
+    npm install
+}
+npm run build
+Pop-Location
+
+Write-Host "Build completed for Spring Boot services and React frontend."

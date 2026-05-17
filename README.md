@@ -1,130 +1,173 @@
 # CampusHire
 
-CampusHire is a Java Full Stack project for managing 2027 Java FSE campus-drive registrations. It helps a placement team register candidates, validate Java full-stack readiness, track assessment setup, and manage selection status from one dashboard.
+CampusHire is a Java Full Stack placement-readiness platform for a 2027 Java FSE hiring drive. It now uses React, Maven, Spring Boot microservices, Spring REST, Spring Data JPA, Hibernate, and Oracle PL/SQL assets.
 
-## Why this project fits a Java FSE role
+## Stack Used
 
-- Java backend with layered architecture: model, repository, service, and HTTP server.
-- REST-style APIs for candidate registration, search, dashboard metrics, eligibility checks, status updates, and deletion.
-- Frontend dashboard using HTML, CSS, and JavaScript with live API calls.
-- Business rules for Java FSE readiness: Java, SQL, frontend skill, CGPA, graduation year, and system setup.
-- Testable service layer with a command-line test runner.
+- React with Vite for the frontend dashboard
+- Maven multi-module project structure
+- Spring Core dependency injection
+- Spring Boot services
+- Spring REST APIs
+- Spring Data JPA repositories
+- Hibernate ORM
+- H2 for local persistence
+- Oracle PL/SQL scripts for production-style database logic
+- Microservices split between candidate management and readiness evaluation
 
-## Tech stack
-
-- Java 23
-- JDK HTTP Server
-- HTML5, CSS3, JavaScript
-- Git and GitHub
-
-The project avoids Maven/Gradle so it can run immediately on a machine that only has the JDK installed.
-
-## Project structure
+## Architecture
 
 ```text
+frontend/ React app on :5173
+        |
+        v
+services/candidate-service on :8080
+        |
+        v
+services/readiness-service on :8081
+```
+
+Read more in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Project Structure
+
+```text
+database/oracle/
+  001_schema.sql
+  002_candidate_metrics_pkg.sql
+docs/
+  ARCHITECTURE.md
 frontend/
-  index.html
-  styles.css
-  app.js
-src/
-  main/java/com/campushire/
-    CampusHireApplication.java
-    model/
-    repository/
-    service/
-    server/
-  test/java/com/campushire/
-    CandidateServiceTest.java
+  src/
+  package.json
+services/
+  candidate-service/
+  readiness-service/
 scripts/
   build.ps1
   run.ps1
   test.ps1
+pom.xml
 ```
 
-## Run locally
+## Prerequisites
 
-Open PowerShell in the project folder and run:
+Install these before running the upgraded version:
+
+- Java 17 or newer
+- Maven
+- Node.js and npm
+
+Check them:
 
 ```powershell
-.\scripts\run.ps1
+java -version
+mvn -version
+node --version
+npm --version
+```
+
+## Run Locally
+
+From PowerShell:
+
+```powershell
+cd D:\campushire-java-fse
+powershell -ExecutionPolicy Bypass -File .\scripts\run.ps1
 ```
 
 Then open:
 
 ```text
-http://localhost:8080
+http://localhost:5173
 ```
 
-Use another port if 8080 is busy:
+The script starts:
+
+- Readiness service: `http://localhost:8081`
+- Candidate service: `http://localhost:8080`
+- React frontend: `http://localhost:5173`
+
+## Manual Run Commands
+
+Terminal 1:
 
 ```powershell
-.\scripts\run.ps1 9090
+cd D:\campushire-java-fse
+mvn -pl services/readiness-service spring-boot:run
 ```
 
-## Run tests
+Terminal 2:
 
 ```powershell
-.\scripts\test.ps1
+cd D:\campushire-java-fse
+mvn -pl services/candidate-service spring-boot:run
 ```
 
-## API endpoints
+Terminal 3:
+
+```powershell
+cd D:\campushire-java-fse\frontend
+npm install
+npm run dev
+```
+
+## Run Tests
+
+```powershell
+cd D:\campushire-java-fse
+powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
+```
+
+## Build Everything
+
+```powershell
+cd D:\campushire-java-fse
+powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
+```
+
+## Main API Endpoints
+
+Candidate service:
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/health` | Check server health |
-| GET | `/api/dashboard` | Dashboard totals and readiness metrics |
-| GET | `/api/candidates` | List or search candidates |
-| POST | `/api/candidates` | Register a candidate |
-| GET | `/api/candidates/{id}` | Fetch one candidate |
-| GET | `/api/candidates/{id}/eligibility` | View readiness report |
-| PATCH | `/api/candidates/{id}/status` | Update candidate status |
-| DELETE | `/api/candidates/{id}` | Remove a candidate |
+| GET | `/api/health` | Candidate service health |
+| GET | `/api/dashboard` | Dashboard totals |
+| GET | `/api/candidates` | Search candidates |
+| POST | `/api/candidates` | Register candidate |
+| GET | `/api/candidates/{id}` | Candidate details |
+| GET | `/api/candidates/{id}/eligibility` | Readiness report |
+| PATCH | `/api/candidates/{id}/status` | Update status |
+| DELETE | `/api/candidates/{id}` | Delete candidate |
 
-Example request:
+Readiness service:
 
-```json
-{
-  "name": "Priya Sharma",
-  "email": "priya@example.com",
-  "college": "City Engineering College",
-  "branch": "CSE",
-  "cgpa": 8.2,
-  "graduationYear": 2027,
-  "skills": ["Java", "SQL", "React", "Git"],
-  "systemReady": true
-}
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/readiness/health` | Readiness service health |
+| POST | `/api/readiness/evaluate` | Evaluate Java FSE readiness |
+
+## Interview Explanation
+
+Use this:
+
+> CampusHire is a Java Full Stack microservices project for Java FSE placement readiness. I built a React dashboard, a Spring Boot candidate service using Spring REST, Spring Data JPA and Hibernate, and a separate Spring Boot readiness service for eligibility rules. The database layer includes Oracle PL/SQL scripts for schema setup, scoring, shortlisting, and dashboard metrics.
+
+## GitHub Push
+
+The repository is already connected to:
+
+```text
+https://github.com/TusharCodeup/campushire-java-fse
 ```
 
-## Interview explanation
-
-Use this short explanation:
-
-> CampusHire is a Java full-stack placement readiness dashboard. I built a layered Java backend with REST-style APIs, validation rules, repository-based data handling, and a responsive frontend that consumes those APIs. The main business logic evaluates whether a candidate is ready for a Java FSE assessment based on Java, SQL, frontend skills, CGPA, graduation year, and system setup status.
-
-## What to improve next
-
-- Replace in-memory repository with MySQL or PostgreSQL.
-- Add Spring Boot, Spring Data JPA, and Bean Validation when Maven/Gradle is available.
-- Add login roles for placement officer and candidate.
-- Add CSV export for registered students.
-- Deploy backend and frontend together on Render, Railway, or an EC2 instance.
-
-## Push to GitHub
-
-Create an empty GitHub repository, then run:
+After changes:
 
 ```powershell
+cd D:\campushire-java-fse
 git add .
-git commit -m "Build CampusHire Java FSE project"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/campushire-java-fse.git
-git push -u origin main
-```
-
-If `origin` already exists, use:
-
-```powershell
-git remote set-url origin https://github.com/YOUR_USERNAME/campushire-java-fse.git
-git push -u origin main
+git commit -m "Upgrade to Spring Boot microservices and React"
+git push
 ```
 
