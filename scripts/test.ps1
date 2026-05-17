@@ -1,13 +1,11 @@
 $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-
-if (-not (Get-Command mvn -ErrorAction SilentlyContinue)) {
-    throw "Maven is required to run Spring Boot tests. Install Maven, then run this script again."
-}
+. (Join-Path $PSScriptRoot "Find-Maven.ps1")
+$mvn = Find-MavenCommand
 
 Push-Location $root
-mvn test
+& $mvn test
 Pop-Location
 
 Write-Host "All backend tests passed."

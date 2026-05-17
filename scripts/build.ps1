@@ -1,17 +1,15 @@
 $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-
-if (-not (Get-Command mvn -ErrorAction SilentlyContinue)) {
-    throw "Maven is required for this Spring Boot version. Install Maven, then run this script again."
-}
+. (Join-Path $PSScriptRoot "Find-Maven.ps1")
+$mvn = Find-MavenCommand
 
 if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
     throw "Node.js/npm is required for the React frontend."
 }
 
 Push-Location $root
-mvn clean package
+& $mvn clean package
 Pop-Location
 
 Push-Location (Join-Path $root "frontend")
