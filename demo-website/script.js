@@ -1,21 +1,25 @@
-const storageKey = "campushire-demo-candidates-v2";
+const storageKey = "campushire-demo-candidates-v3";
 
 const nodeDescriptions = {
     ui: {
+        badge: "REACT UI COCKPIT",
         title: "React Dashboard (:5173 / Deployed UI)",
-        desc: "Single-page application cockpit built with modern CSS & JavaScript state management. Features search filtering, real-time metrics, CSV candidate export, and instant assessment status triggers."
+        desc: "Responsive single-page cockpit built with glassmorphic aesthetics, live state management, candidate filtering, and instant CSV pipeline export."
     },
     candidate: {
+        badge: "SPRING REST SERVICE",
         title: "Candidate Service (:8080 / Spring Boot)",
-        desc: "Core Spring Boot microservice managing candidate registration REST endpoints (/api/candidates), profile search, status updates, and candidate persistence."
+        desc: "Core Spring Boot microservice managing REST endpoints (/api/candidates), CRUD candidate operations, profile search, and dashboard aggregation."
     },
     readiness: {
+        badge: "AUTOMATED RULE ENGINE",
         title: "Readiness Evaluator (:8081 / Rules Engine)",
-        desc: "Decoupled evaluation microservice exposing /api/readiness/evaluate. Runs automated business rules testing Java, SQL, Spring Boot, React, CGPA (>= 6.5), and proctored setup status."
+        desc: "Decoupled evaluation engine exposing /api/readiness/evaluate. Automated algorithm testing Java, SQL, Spring Boot, React, CGPA (>= 6.5), and proctored setup status."
     },
     database: {
-        title: "Oracle DB / H2 Database (PL/SQL Analytics)",
-        desc: "Database layer with H2 in-memory dev DB and Oracle PL/SQL scripts (001_schema.sql, 002_candidate_metrics_pkg.sql) for batch candidate ranking and placement metrics."
+        badge: "ORACLE PL/SQL & H2",
+        title: "Oracle Database & H2 (PL/SQL Analytics)",
+        desc: "Persistence layer with H2 in-memory dev DB and Oracle PL/SQL package scripts (001_schema.sql, 002_candidate_metrics_pkg.sql) for batch candidate metrics."
     }
 };
 
@@ -62,7 +66,7 @@ const seedCandidates = [
         email: "priya.sharma@example.com",
         college: "State Institute of Technology",
         branch: "CSE",
-        cgpa: 9.0,
+        cgpa: 9.2,
         graduationYear: 2027,
         skills: ["Java", "SQL", "React", "Spring Boot", "Maven", "Oracle PL/SQL"],
         systemReady: true,
@@ -85,13 +89,22 @@ let candidates = loadCandidates();
 let activeStatus = "";
 let searchQuery = "";
 
-const metrics = document.querySelector("#metrics");
+// DOM Selectors
+const metricTotal = document.querySelector("#metricTotal");
+const metricReady = document.querySelector("#metricReady");
+const metricPending = document.querySelector("#metricPending");
+const metricCgpa = document.querySelector("#metricCgpa");
+const metricRate = document.querySelector("#metricRate");
+const readyBarFill = document.querySelector("#readyBarFill");
+const pendingBarFill = document.querySelector("#pendingBarFill");
+
 const candidateList = document.querySelector("#candidateList");
 const statusFilters = document.querySelector("#statusFilters");
 const candidateForm = document.querySelector("#candidateForm");
 const formMessage = document.querySelector("#formMessage");
 const searchInput = document.querySelector("#searchInput");
 const emptyState = document.querySelector("#emptyState");
+
 const seedButton = document.querySelector("#seedButton");
 const exportButton = document.querySelector("#exportButton");
 const copyPitchBtn = document.querySelector("#copyPitchBtn");
@@ -112,7 +125,7 @@ function bindEvents() {
     seedButton.addEventListener("click", () => {
         candidates = structuredClone(seedCandidates);
         saveCandidates();
-        showMessage("Demo data reset to default candidate pipeline.");
+        showMessage("Demo pipeline data restored to default candidates.");
         render();
     });
 
@@ -121,17 +134,18 @@ function bindEvents() {
     if (copyPitchBtn) copyPitchBtn.addEventListener("click", copyPitch);
     if (copyPitchBtn2) copyPitchBtn2.addEventListener("click", copyPitch);
 
-    // Interactive Architecture Nodes
-    document.querySelectorAll(".service-node").forEach((node) => {
+    // Interactive Architecture Node Inspector
+    document.querySelectorAll(".flow-node").forEach((node) => {
         node.addEventListener("click", () => {
-            document.querySelectorAll(".service-node").forEach((n) => n.classList.remove("active"));
+            document.querySelectorAll(".flow-node").forEach((n) => n.classList.remove("active"));
             node.classList.add("active");
 
             const key = node.dataset.node;
             const info = nodeDescriptions[key];
             if (info) {
-                document.querySelector("#nodeInfoTitle").textContent = info.title;
-                document.querySelector("#nodeInfoDesc").textContent = info.desc;
+                document.querySelector("#inspectorBadge").textContent = info.badge;
+                document.querySelector("#inspectorTitle").textContent = info.title;
+                document.querySelector("#inspectorDesc").textContent = info.desc;
             }
         });
     });
@@ -145,7 +159,7 @@ function addCandidate(event) {
     const email = String(formData.get("email")).trim().toLowerCase();
 
     if (candidates.some((c) => c.email.toLowerCase() === email)) {
-        showMessage("Candidate email already exists in pipeline.", true);
+        showMessage("Candidate with this email already exists.", true);
         return;
     }
 
@@ -172,7 +186,7 @@ function addCandidate(event) {
     saveCandidates();
     
     candidateForm.reset();
-    candidateForm.elements.cgpa.value = "8.2";
+    candidateForm.elements.cgpa.value = "8.4";
     candidateForm.elements.graduationYear.value = "2027";
     candidateForm.elements.systemReady.checked = true;
     candidateForm.elements.skills.value = "Java, SQL, Spring Boot, React, Maven";
@@ -193,31 +207,26 @@ function renderMetrics() {
     const pending = candidates.filter((c) => !c.systemReady).length;
     const avgCgpa = total === 0 ? 0 : candidates.reduce((sum, c) => sum + c.cgpa, 0) / total;
     const readyRate = total === 0 ? 0 : Math.round((ready / total) * 100);
+    const pendingRate = total === 0 ? 0 : Math.round((pending / total) * 100);
 
-    const data = [
-        ["Total Pipeline", total, "Registered Applicants"],
-        ["Java FSE Ready", ready, `${readyRate}% Readiness Rate`],
-        ["Setup Blockers", pending, "Requires Environment Setup"],
-        ["Average CGPA", avgCgpa.toFixed(2), "Batch Academic Average"]
-    ];
+    if (metricTotal) metricTotal.textContent = total;
+    if (metricReady) metricReady.textContent = ready;
+    if (metricPending) metricPending.textContent = pending;
+    if (metricCgpa) metricCgpa.textContent = avgCgpa.toFixed(2);
+    if (metricRate) metricRate.textContent = `${readyRate}% Readiness Rate`;
 
-    metrics.innerHTML = data.map(([label, value, detail]) => `
-        <article class="metric-card">
-            <p class="metric-label">${escapeHtml(label)}</p>
-            <p class="metric-value">${escapeHtml(value)}</p>
-            <p class="metric-detail">${escapeHtml(detail)}</p>
-        </article>
-    `).join("");
+    if (readyBarFill) readyBarFill.style.width = `${readyRate}%`;
+    if (pendingBarFill) pendingBarFill.style.width = `${pendingRate}%`;
 }
 
 function renderFilters() {
     statusFilters.innerHTML = statusOptions.map(([value, label]) => `
-        <button class="segment ${activeStatus === value ? "active" : ""}" type="button" data-status="${value}">
+        <button class="tab-btn ${activeStatus === value ? "active" : ""}" type="button" data-status="${value}">
             ${escapeHtml(label)}
         </button>
     `).join("");
 
-    statusFilters.querySelectorAll(".segment").forEach((button) => {
+    statusFilters.querySelectorAll(".tab-btn").forEach((button) => {
         button.addEventListener("click", () => {
             activeStatus = button.dataset.status;
             renderFilters();
@@ -268,49 +277,49 @@ function candidateCard(candidate) {
     const issues = [...report.missing, ...report.blockers];
 
     return `
-        <article class="candidate-card">
-            <div class="candidate-main">
+        <div class="candidate-item-card">
+            <div class="candidate-card-top">
                 <div>
                     <h3>${escapeHtml(candidate.name)}</h3>
                     <p>${escapeHtml(candidate.email)} · ${escapeHtml(candidate.college)} (${escapeHtml(candidate.branch)}, Class of ${candidate.graduationYear})</p>
                 </div>
-                <span class="ready-pill ${report.ready ? "ready" : "pending"}">
+                <span class="pill-status ${report.ready ? "ready" : "pending"}">
                     ${report.ready ? "FSE Eligible" : "Setup Pending"}
                 </span>
             </div>
 
-            <div class="candidate-grid">
+            <div class="candidate-card-grid">
                 <div>
-                    <span class="field-label">Readiness Score</span>
-                    <div class="score-row">
-                        <div class="score-bar"><span style="width: ${report.score}%"></span></div>
+                    <span class="label-micro">Readiness Score</span>
+                    <div class="score-inline">
+                        <div class="progress-track"><span style="width: ${report.score}%" class="progress-fill"></span></div>
                         <strong>${report.score}</strong>
                     </div>
-                    <p class="small-copy">${issues.length ? escapeHtml(issues.join(" · ")) : "Fully aligned for Java FSE role."}</p>
+                    <p class="feedback-micro">${issues.length ? escapeHtml(issues.join(" · ")) : "Fully aligned for Java FSE role."}</p>
                 </div>
 
                 <div>
-                    <span class="field-label">Skillset</span>
-                    <div class="skill-cloud">
-                        ${candidate.skills.map((skill) => `<span class="skill-chip">${escapeHtml(skill)}</span>`).join("")}
+                    <span class="label-micro">Skillset</span>
+                    <div class="skill-chips-group">
+                        ${candidate.skills.map((skill) => `<span class="chip-skill">${escapeHtml(skill)}</span>`).join("")}
                     </div>
                 </div>
 
                 <div>
-                    <span class="field-label">CGPA</span>
-                    <span class="cgpa">${candidate.cgpa.toFixed(1)}</span>
+                    <span class="label-micro">CGPA</span>
+                    <span class="cgpa-val">${candidate.cgpa.toFixed(1)}</span>
                 </div>
 
-                <div class="action-cell">
+                <div class="actions-group">
                     <select data-status-select="${candidate.id}" aria-label="Update status for ${escapeHtml(candidate.name)}">
                         ${statusOptions.filter(([value]) => value).map(([value, label]) => `
                             <option value="${value}" ${candidate.status === value ? "selected" : ""}>${escapeHtml(label)}</option>
                         `).join("")}
                     </select>
-                    <button class="danger-button" data-delete="${candidate.id}" type="button">Remove Candidate</button>
+                    <button class="btn-remove-sm" data-delete="${candidate.id}" type="button">Remove</button>
                 </div>
             </div>
-        </article>
+        </div>
     `;
 }
 
