@@ -3,75 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CampusHire Java FSE placement-readiness demo website.">
-    <title>CampusHire Demo | Java FSE Readiness</title>
+    <meta name="description" content="CampusHire Java FSE placement readiness interactive recruiter demo website.">
+    <title>CampusHire Demo | Java FSE Placement Readiness Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- Recruiter Announcement Banner -->
+    <aside class="recruiter-banner" id="recruiterBanner">
+        <div class="banner-content">
+            <span class="badge-pulse"></span>
+            <span><strong>Recruiter & HR Showcase:</strong> Interactive Portfolio Demo of CampusHire Java Full Stack Platform</span>
+        </div>
+        <div class="banner-actions">
+            <button type="button" class="btn-pitch" id="copyPitchBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                Copy Elevator Pitch
+            </button>
+            <a href="https://github.com/TusharCodeup/campushire-java-fse" target="_blank" rel="noopener" class="btn-github">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub Code
+            </a>
+        </div>
+    </aside>
+
+    <!-- Header Navigation -->
     <header class="topbar">
         <a class="brand" href="#dashboard" aria-label="CampusHire dashboard">
-            <span class="brand-mark">CH</span>
-            <span>
+            <div class="brand-logo">
+                <span>CH</span>
+            </div>
+            <div class="brand-text">
                 <strong>CampusHire</strong>
-                <small>Java FSE demo</small>
-            </span>
+                <small>Java FSE Placement Cockpit</small>
+            </div>
         </a>
 
         <nav class="nav-links" aria-label="Main navigation">
             <a href="#dashboard">Dashboard</a>
-            <a href="#register">Register</a>
-            <a href="#pipeline">Pipeline</a>
-            <a href="#stack">Stack</a>
+            <a href="#pipeline">Candidate Pipeline</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#stack">Tech Stack</a>
+            <a href="#interview">Interview Guide</a>
         </nav>
 
         <div class="topbar-actions">
             <button class="icon-button" id="seedButton" type="button" title="Reset demo data" aria-label="Reset demo data">
                 <span aria-hidden="true">↻</span>
             </button>
-            <button class="primary-button compact" id="exportButton" type="button">Export CSV</button>
+            <button class="primary-button compact" id="exportButton" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Export CSV
+            </button>
         </div>
     </header>
 
     <main class="page-shell">
+        
+        <!-- Hero Section -->
         <section class="dashboard-grid" id="dashboard">
             <article class="panel hero-panel">
-                <div>
-                    <p class="eyebrow">Placement officer cockpit</p>
-                    <h1>Java FSE readiness dashboard</h1>
-                    <p class="lede">Track campus-drive registrations, system setup, and full-stack skill readiness in one usable demo.</p>
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="pill-highlight">Java Full Stack Project</span> Placement Officer Cockpit</p>
+                    <h1>CampusHire Readiness Dashboard</h1>
+                    <p class="lede">
+                        An interactive recruitment management platform built for <strong>2027 Java FSE hiring drives</strong>. Evaluates student eligibility, monitors assessment readiness, and tracks pipeline candidates using automated business rules.
+                    </p>
+
+                    <!-- Tech Badges -->
+                    <div class="tech-pills">
+                        <span class="pill java">Java 23</span>
+                        <span class="pill spring">Spring Boot 3</span>
+                        <span class="pill jpa">Spring Data JPA</span>
+                        <span class="pill hibernate">Hibernate ORM</span>
+                        <span class="pill oracle">Oracle PL/SQL</span>
+                        <span class="pill react">React Frontend</span>
+                        <span class="pill microservice">Microservices</span>
+                    </div>
                 </div>
+
+                <!-- Interactive Microservice Visualizer -->
                 <div class="architecture-visual" aria-label="Microservice architecture preview">
-                    <div class="service-node ui">React</div>
-                    <div class="service-line"></div>
-                    <div class="service-node api">Spring REST</div>
-                    <div class="service-line"></div>
-                    <div class="service-node db">JPA + Hibernate</div>
+                    <div class="visual-header">
+                        <span>ARCHITECTURE INTERACTION</span>
+                        <small>Click any block to inspect details</small>
+                    </div>
+                    <div class="flow-container">
+                        <div class="service-node ui active" data-node="ui">
+                            <span class="node-icon">⚡</span>
+                            <div>
+                                <strong>React Dashboard</strong>
+                                <small>:5173 / Deployed UI</small>
+                            </div>
+                        </div>
+                        <div class="service-arrow">➔ REST ➔</div>
+                        <div class="service-node api" data-node="candidate">
+                            <span class="node-icon">⚙️</span>
+                            <div>
+                                <strong>Candidate Service</strong>
+                                <small>:8080 / Spring Boot</small>
+                            </div>
+                        </div>
+                        <div class="service-arrow">➔ REST ➔</div>
+                        <div class="service-node eval" data-node="readiness">
+                            <span class="node-icon">🔍</span>
+                            <div>
+                                <strong>Readiness Evaluator</strong>
+                                <small>:8081 / Rules Engine</small>
+                            </div>
+                        </div>
+                        <div class="service-arrow">➔ JPA ➔</div>
+                        <div class="service-node db" data-node="database">
+                            <span class="node-icon">🗄️</span>
+                            <div>
+                                <strong>Oracle DB / H2</strong>
+                                <small>PL/SQL Analytics</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="node-info-box" id="nodeInfoBox">
+                        <strong id="nodeInfoTitle">React Dashboard (:5173)</strong>
+                        <p id="nodeInfoDesc">Responsive single-page cockpit built with modern UI design, state management, search filtering, and instant eligibility calculations.</p>
+                    </div>
                 </div>
             </article>
 
+            <!-- Metrics Overview -->
             <section class="metric-grid" id="metrics" aria-label="Dashboard metrics"></section>
         </section>
 
-        <section class="workspace-grid">
+        <!-- Main Workspace Grid -->
+        <section class="workspace-grid" id="pipeline">
+            
+            <!-- Candidate Registration Form -->
             <form class="panel register-panel" id="candidateForm">
-                <div class="panel-heading" id="register">
-                    <p class="section-kicker">Registration</p>
-                    <h2>Add candidate</h2>
+                <div class="panel-heading">
+                    <p class="section-kicker">Interactive Registration</p>
+                    <h2>Test Candidate Eligibility</h2>
+                    <p class="panel-subtext">Add a student to test the automated Java FSE readiness algorithm in real time.</p>
                 </div>
 
                 <label>
-                    Candidate name
-                    <input name="name" type="text" placeholder="Priya Sharma" required>
+                    Candidate Name
+                    <input name="name" type="text" placeholder="e.g. Priya Sharma" required>
                 </label>
 
                 <label>
-                    Email
-                    <input name="email" type="email" placeholder="priya@example.com" required>
+                    Email Address
+                    <input name="email" type="email" placeholder="e.g. priya@example.com" required>
                 </label>
 
                 <label>
-                    College
-                    <input name="college" type="text" placeholder="City Engineering College" required>
+                    College / University
+                    <input name="college" type="text" placeholder="e.g. National Institute of Technology" required>
                 </label>
 
                 <div class="form-row">
@@ -86,66 +173,178 @@
                         </select>
                     </label>
                     <label>
-                        CGPA
-                        <input name="cgpa" type="number" min="0" max="10" step="0.1" value="8.0" required>
+                        CGPA (min 6.5)
+                        <input name="cgpa" type="number" min="0" max="10" step="0.1" value="8.2" required>
                     </label>
                 </div>
 
                 <div class="form-row">
                     <label>
-                        Graduation year
+                        Graduation Year
                         <input name="graduationYear" type="number" min="2020" max="2035" value="2027" required>
                     </label>
                     <label class="toggle-row">
                         <input name="systemReady" type="checkbox" checked>
-                        <span>Assessment setup ready</span>
+                        <span>Assessment Setup Ready</span>
                     </label>
                 </div>
 
                 <label>
-                    Skills
-                    <input name="skills" type="text" placeholder="Java, SQL, React, Spring Boot, Maven" required>
+                    Skills (Comma separated)
+                    <input name="skills" type="text" placeholder="Java, SQL, React, Spring Boot, Maven" value="Java, SQL, Spring Boot, React, Maven" required>
                 </label>
 
                 <p class="form-message" id="formMessage" role="status"></p>
-                <button class="primary-button" type="submit">Add to Pipeline</button>
+                <button class="primary-button" type="submit">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Evaluate & Add Candidate
+                </button>
             </form>
 
-            <section class="panel pipeline-panel" id="pipeline">
+            <!-- Candidate Pipeline Listing -->
+            <section class="panel pipeline-panel">
                 <div class="pipeline-toolbar">
                     <div class="panel-heading">
-                        <p class="section-kicker">Candidate pipeline</p>
-                        <h2>Java FSE applicants</h2>
+                        <p class="section-kicker">Candidate Pipeline</p>
+                        <h2>Java FSE Drive Applicants</h2>
                     </div>
                     <div class="search-box">
-                        <input id="searchInput" type="search" placeholder="Search name, college, skill">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input id="searchInput" type="search" placeholder="Search by name, college, or skill...">
                     </div>
                 </div>
 
                 <div class="segmented-control" id="statusFilters" aria-label="Filter candidates"></div>
 
                 <div class="candidate-list" id="candidateList"></div>
-                <p class="empty-state" id="emptyState">No candidates match the current view.</p>
+                <div class="empty-state" id="emptyState">
+                    <p>No candidates match the selected view filter.</p>
+                </div>
             </section>
         </section>
 
-        <section class="panel stack-panel" id="stack">
+        <!-- Technical Deep Dive & Architecture Showcase -->
+        <section class="panel deepdive-panel" id="architecture">
             <div class="panel-heading">
-                <p class="section-kicker">Role alignment</p>
-                <h2>Technologies shown in this demo</h2>
+                <p class="section-kicker">Technical Highlights for Interviewers</p>
+                <h2>System Architecture & Engineering Decisions</h2>
             </div>
-            <div class="stack-grid">
-                <article><strong>React</strong><span>Interactive dashboard UI</span></article>
-                <article><strong>Maven</strong><span>Backend build tool reference</span></article>
-                <article><strong>Spring Boot</strong><span>REST service architecture</span></article>
-                <article><strong>Spring Core</strong><span>Service-layer separation</span></article>
-                <article><strong>Spring Data JPA</strong><span>Repository pattern</span></article>
-                <article><strong>Hibernate</strong><span>ORM persistence mapping</span></article>
-                <article><strong>PL/SQL</strong><span>Database scoring scripts</span></article>
-                <article><strong>Microservices</strong><span>Candidate and readiness services</span></article>
+
+            <div class="deepdive-grid">
+                <article class="architecture-card">
+                    <div class="card-badge">Backend Architecture</div>
+                    <h3>Layered Spring Boot Microservices</h3>
+                    <p>Decoupled multi-service backend with strict separation of concerns:</p>
+                    <ul>
+                        <li><strong>Candidate Service (:8080):</strong> Manages CRUD operations, candidate profiles, and aggregated dashboard analytics.</li>
+                        <li><strong>Readiness Evaluation Service (:8081):</strong> Dedicated REST evaluation engine that scores candidates based on skills, CGPA, and setup checks.</li>
+                        <li><strong>Spring Data JPA & Hibernate:</strong> Implements repository pattern for database abstraction and query execution.</li>
+                    </ul>
+                </article>
+
+                <article class="architecture-card">
+                    <div class="card-badge">Database & Analytics</div>
+                    <h3>Oracle PL/SQL Stored Packages</h3>
+                    <p>Production-grade database capabilities including stored procedures and triggers:</p>
+                    <ul>
+                        <li><strong><code>001_schema.sql</code>:</strong> Relational table definitions, constraints, indexes, and automated status audit triggers.</li>
+                        <li><strong><code>002_candidate_metrics_pkg.sql</code>:</strong> Stored package procedures for batch eligibility scoring, percentile calculation, and campus drive summary reports.</li>
+                    </ul>
+                </article>
+
+                <article class="architecture-card">
+                    <div class="card-badge">Business Logic</div>
+                    <h3>Automated Rule Evaluation Engine</h3>
+                    <p>Enforces strict placement criteria for Java Full Stack Engineer roles:</p>
+                    <ul>
+                        <li><strong>Required Core Skills:</strong> Java, SQL, Spring Boot, Maven, and React/JS Frontend.</li>
+                        <li><strong>Academic Criteria:</strong> Minimum CGPA threshold of 6.5/10 and batch year 2027.</li>
+                        <li><strong>System Readiness:</strong> Verification of IDE, JDK 23 setup, and proctored assessment readiness.</li>
+                    </ul>
+                </article>
             </div>
         </section>
+
+        <!-- Technology Stack Reference -->
+        <section class="panel stack-panel" id="stack">
+            <div class="panel-heading">
+                <p class="section-kicker">Role Alignment</p>
+                <h2>Full Stack Technologies Showcase</h2>
+            </div>
+            <div class="stack-grid">
+                <article>
+                    <div class="stack-icon">☕</div>
+                    <strong>Java 23 & Spring Boot</strong>
+                    <span>Layered service architecture, REST controllers, DTOs & exception handlers.</span>
+                </article>
+                <article>
+                    <div class="stack-icon">🍃</div>
+                    <strong>Spring Data JPA & Hibernate</strong>
+                    <span>Object-Relational Mapping, entity relationship lifecycle, H2 dev persistence.</span>
+                </article>
+                <article>
+                    <div class="stack-icon">🗄️</div>
+                    <strong>Oracle PL/SQL</strong>
+                    <span>Stored procedures, package specifications, cursors, and batch analytics.</span>
+                </article>
+                <article>
+                    <div class="stack-icon">⚛️</div>
+                    <strong>React & Vite</strong>
+                    <span>Dynamic component UI, state filtering, live statistics, CSV generation.</span>
+                </article>
+                <article>
+                    <div class="stack-icon">📦</div>
+                    <strong>Apache Maven</strong>
+                    <span>Multi-module POM configuration, dependency management & lifecycle management.</span>
+                </article>
+                <article>
+                    <div class="stack-icon">🌐</div>
+                    <strong>REST APIs & HTTP Client</strong>
+                    <span>Inter-service communication, JSON serialization, HTTP status mapping.</span>
+                </article>
+                <article>
+                    <div class="stack-icon">🧪</div>
+                    <strong>JUnit 5 & Integration Tests</strong>
+                    <span>Service layer assertion testing and eligibility rule validation.</span>
+                </article>
+                <article>
+                    <div class="stack-icon">🚀</div>
+                    <strong>CI/CD & GitHub Pages</strong>
+                    <span>Automated deployment workflow for live recruiter portfolio preview.</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Interview Preparation & HR Pitch -->
+        <section class="panel interview-panel" id="interview">
+            <div class="panel-heading">
+                <p class="section-kicker">Interview Preparation</p>
+                <h2>Elevator Pitch for Technical & HR Rounds</h2>
+            </div>
+
+            <div class="interview-box">
+                <blockquote id="interviewPitchText">
+                    "CampusHire is a Java Full Stack placement readiness platform designed to streamline 2027 Java FSE campus drives. I architected a decoupled Spring Boot microservices backend using Spring REST and Spring Data JPA with Hibernate, coupled with Oracle PL/SQL package scripts for batch database scoring. The platform features an automated eligibility engine that evaluates candidate skills (Java, SQL, Spring Boot, React), CGPA thresholds, and system readiness, complemented by an interactive React dashboard for placement officers."
+                </blockquote>
+                <div class="pitch-footer">
+                    <button class="primary-button" id="copyPitchBtn2" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                        Copy Pitch to Clipboard
+                    </button>
+                    <span class="copy-toast" id="copyToast">Copied to clipboard!</span>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p><strong>CampusHire Java FSE Showcase</strong> · Built for Resume & Interview Demonstrations</p>
+            <p>GitHub Repository: <a href="https://github.com/TusharCodeup/campushire-java-fse" target="_blank" rel="noopener">TusharCodeup/campushire-java-fse</a></p>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
