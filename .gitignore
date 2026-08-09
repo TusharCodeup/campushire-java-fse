@@ -1,3 +1,6 @@
+target/
+node_modules/
+dist/
 out/
 out-test/
 *.class
@@ -5,4 +8,6 @@ out-test/
 .vscode/
 .DS_Store
 Thumbs.db
-
+*.log
+.env
+.env.local

@@ -1,8 +1,25 @@
 $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-$port = if ($args.Count -gt 0) { $args[0] } else { "8080" }
+$frontend = Join-Path $root "frontend"
+. (Join-Path $PSScriptRoot "Find-Maven.ps1")
+$mvn = Find-MavenCommand
 
-& (Join-Path $PSScriptRoot "build.ps1")
-java --add-modules jdk.httpserver -cp (Join-Path $root "out") com.campushire.CampusHireApplication $port
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
+    throw "Node.js/npm is required for the React frontend."
+}
 
+$readinessCommand = "cd `"$root`"; & `"$mvn`" -pl services/readiness-service spring-boot:run"
+$candidateCommand = "cd `"$root`"; & `"$mvn`" -pl services/candidate-service spring-boot:run"
+$frontendCommand = "cd `"$frontend`"; if (-not (Test-Path node_modules)) { npm install }; npm run dev"
+
+Start-Process powershell -ArgumentList "-NoExit", "-Command", $readinessCommand
+Start-Sleep -Seconds 4
+Start-Process powershell -ArgumentList "-NoExit", "-Command", $candidateCommand
+Start-Sleep -Seconds 4
+Start-Process powershell -ArgumentList "-NoExit", "-Command", $frontendCommand
+
+Write-Host "CampusHire is starting:"
+Write-Host "Readiness service: http://localhost:8081/api/readiness/health"
+Write-Host "Candidate service : http://localhost:8080/api/health"
+Write-Host "React frontend    : http://localhost:5173"
