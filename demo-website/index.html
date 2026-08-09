@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusHire Java FSE placement-readiness demo website.">
+    <title>CampusHire Demo | Java FSE Readiness</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#dashboard" aria-label="CampusHire dashboard">
+            <span class="brand-mark">CH</span>
+            <span>
+                <strong>CampusHire</strong>
+                <small>Java FSE demo</small>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#register">Register</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#stack">Stack</a>
+        </nav>
+
+        <div class="topbar-actions">
+            <button class="icon-button" id="seedButton" type="button" title="Reset demo data" aria-label="Reset demo data">
+                <span aria-hidden="true">↻</span>
+            </button>
+            <button class="primary-button compact" id="exportButton" type="button">Export CSV</button>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="dashboard-grid" id="dashboard">
+            <article class="panel hero-panel">
+                <div>
+                    <p class="eyebrow">Placement officer cockpit</p>
+                    <h1>Java FSE readiness dashboard</h1>
+                    <p class="lede">Track campus-drive registrations, system setup, and full-stack skill readiness in one usable demo.</p>
+                </div>
+                <div class="architecture-visual" aria-label="Microservice architecture preview">
+                    <div class="service-node ui">React</div>
+                    <div class="service-line"></div>
+                    <div class="service-node api">Spring REST</div>
+                    <div class="service-line"></div>
+                    <div class="service-node db">JPA + Hibernate</div>
+                </div>
+            </article>
+
+            <section class="metric-grid" id="metrics" aria-label="Dashboard metrics"></section>
+        </section>
+
+        <section class="workspace-grid">
+            <form class="panel register-panel" id="candidateForm">
+                <div class="panel-heading" id="register">
+                    <p class="section-kicker">Registration</p>
+                    <h2>Add candidate</h2>
+                </div>
+
+                <label>
+                    Candidate name
+                    <input name="name" type="text" placeholder="Priya Sharma" required>
+                </label>
+
+                <label>
+                    Email
+                    <input name="email" type="email" placeholder="priya@example.com" required>
+                </label>
+
+                <label>
+                    College
+                    <input name="college" type="text" placeholder="City Engineering College" required>
+                </label>
+
+                <div class="form-row">
+                    <label>
+                        Branch
+                        <select name="branch" required>
+                            <option value="CSE">CSE</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="Mechanical">Mechanical</option>
+                        </select>
+                    </label>
+                    <label>
+                        CGPA
+                        <input name="cgpa" type="number" min="0" max="10" step="0.1" value="8.0" required>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        Graduation year
+                        <input name="graduationYear" type="number" min="2020" max="2035" value="2027" required>
+                    </label>
+                    <label class="toggle-row">
+                        <input name="systemReady" type="checkbox" checked>
+                        <span>Assessment setup ready</span>
+                    </label>
+                </div>
+
+                <label>
+                    Skills
+                    <input name="skills" type="text" placeholder="Java, SQL, React, Spring Boot, Maven" required>
+                </label>
+
+                <p class="form-message" id="formMessage" role="status"></p>
+                <button class="primary-button" type="submit">Add to Pipeline</button>
+            </form>
+
+            <section class="panel pipeline-panel" id="pipeline">
+                <div class="pipeline-toolbar">
+                    <div class="panel-heading">
+                        <p class="section-kicker">Candidate pipeline</p>
+                        <h2>Java FSE applicants</h2>
+                    </div>
+                    <div class="search-box">
+                        <input id="searchInput" type="search" placeholder="Search name, college, skill">
+                    </div>
+                </div>
+
+                <div class="segmented-control" id="statusFilters" aria-label="Filter candidates"></div>
+
+                <div class="candidate-list" id="candidateList"></div>
+                <p class="empty-state" id="emptyState">No candidates match the current view.</p>
+            </section>
+        </section>
+
+        <section class="panel stack-panel" id="stack">
+            <div class="panel-heading">
+                <p class="section-kicker">Role alignment</p>
+                <h2>Technologies shown in this demo</h2>
+            </div>
+            <div class="stack-grid">
+                <article><strong>React</strong><span>Interactive dashboard UI</span></article>
+                <article><strong>Maven</strong><span>Backend build tool reference</span></article>
+                <article><strong>Spring Boot</strong><span>REST service architecture</span></article>
+                <article><strong>Spring Core</strong><span>Service-layer separation</span></article>
+                <article><strong>Spring Data JPA</strong><span>Repository pattern</span></article>
+                <article><strong>Hibernate</strong><span>ORM persistence mapping</span></article>
+                <article><strong>PL/SQL</strong><span>Database scoring scripts</span></article>
+                <article><strong>Microservices</strong><span>Candidate and readiness services</span></article>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

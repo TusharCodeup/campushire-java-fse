@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Open-world cinematic portfolio of Tushar Kumar Tiwari, aspiring data scientist and AI builder.">
+    <title>Tushar Kumar Tiwari | Open World Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen" aria-live="polite">
+        <div class="loader-ring" aria-hidden="true"></div>
+        <p class="loader-kicker">Booting the anomaly map</p>
+        <strong id="loadPercent">0%</strong>
+        <span>Calibrating portals, particles, and project zones.</span>
+    </div>
+
+    <canvas class="world-canvas" id="worldCanvas" aria-hidden="true"></canvas>
+    <div class="world-glow" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="site-header" aria-label="Primary navigation">
+        <a class="brand" href="#hero" aria-label="Go to hero">
+            <span class="brand-mark">TK</span>
+            <span>
+                <strong>Tushar</strong>
+                <small>AI / Data Science</small>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Portfolio sections">
+            <a href="#about">Origin</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="hud-button" id="nextPortal" type="button">
+            <span>Next portal</span>
+        </button>
+    </header>
+
+    <aside class="hud-panel" aria-label="World status">
+        <p class="hud-label">Active zone</p>
+        <strong id="activeZone">The Gate</strong>
+        <div class="hud-meter" aria-hidden="true">
+            <span id="scrollMeter"></span>
+        </div>
+        <p class="hud-copy">Scroll to move through the world. Use W/S to drift between zones and A/D to strafe the camera.</p>
+    </aside>
+
+    <aside class="mini-map" aria-label="Portfolio minimap">
+        <a href="#hero" data-map-dot="hero" aria-label="Hero"></a>
+        <a href="#about" data-map-dot="about" aria-label="About"></a>
+        <a href="#skills" data-map-dot="skills" aria-label="Skills"></a>
+        <a href="#projects" data-map-dot="projects" aria-label="Projects"></a>
+        <a href="#contact" data-map-dot="contact" aria-label="Contact"></a>
+    </aside>
+
+    <main class="site-shell">
+        <section class="hero-section content-zone" id="hero" data-zone="The Gate">
+            <div class="hero-copy reveal">
+                <p class="eyebrow">Open-world portfolio / 2026</p>
+                <h1>
+                    <span>Tushar</span>
+                    <span>Kumar</span>
+                    <span>Tiwari</span>
+                </h1>
+                <p class="hero-lede">Aspiring data scientist building machine-learning systems, cinematic interfaces, and practical AI products.</p>
+
+                <div class="hero-actions">
+                    <a class="primary-link" href="#projects">Explore missions</a>
+                    <a class="ghost-link" href="https://github.com/TusharCodeup" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+            </div>
+
+            <div class="hero-card reveal" data-tilt>
+                <p>Player stats</p>
+                <dl>
+                    <div>
+                        <dt>CGPA</dt>
+                        <dd>8.53</dd>
+                    </div>
+                    <div>
+                        <dt>Core</dt>
+                        <dd>ML + Full Stack</dd>
+                    </div>
+                    <div>
+                        <dt>Base</dt>
+                        <dd>VIT Bhopal</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="scroll-cue" aria-hidden="true">
+                <span></span>
+                Scroll to enter
+            </div>
+        </section>
+
+        <section class="story-section content-zone" id="about" data-zone="Origin Story">
+            <div class="section-kicker reveal">Mission 01</div>
+            <div class="split-layout">
+                <div class="section-heading reveal">
+                    <p>Origin story</p>
+                    <h2>Turning messy data into clean decisions.</h2>
+                </div>
+                <div class="prose-card reveal" data-tilt>
+                    <p>I am an aspiring data scientist with a strong foundation in machine learning, statistics, data visualization, Python, and SQL. I enjoy turning complex datasets into useful products, from predictive systems to dashboards and real-time computer vision tools.</p>
+                    <p>Right now I am focused on end-to-end AI systems, backend architecture, and interfaces that make intelligence feel usable instead of hidden.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills-section content-zone" id="skills" data-zone="Skill Biome">
+            <div class="section-heading centered reveal">
+                <p>Mission 02</p>
+                <h2>Skill biome</h2>
+            </div>
+
+            <div class="skill-orbit reveal" aria-label="Technical skills">
+                <article data-tilt>
+                    <span>01</span>
+                    <h3>Languages</h3>
+                    <p>C++, Python, JavaScript, SQL</p>
+                </article>
+                <article data-tilt>
+                    <span>02</span>
+                    <h3>AI stack</h3>
+                    <p>NumPy, Pandas, Scikit-learn, OpenCV, XGBoost</p>
+                </article>
+                <article data-tilt>
+                    <span>03</span>
+                    <h3>Web systems</h3>
+                    <p>HTML5, CSS3, Node.js, Express.js, FastAPI, React</p>
+                </article>
+                <article data-tilt>
+                    <span>04</span>
+                    <h3>Databases</h3>
+                    <p>PostgreSQL, MySQL, Hibernate/JPA</p>
+                </article>
+                <article data-tilt>
+                    <span>05</span>
+                    <h3>Tools</h3>
+                    <p>Git, GitHub, Docker, Google Colab, OpenAI API, Gemini API</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="projects-section content-zone" id="projects" data-zone="Project Questline">
+            <div class="section-heading reveal">
+                <p>Mission 03</p>
+                <h2>Project questline</h2>
+            </div>
+
+            <div class="project-stack">
+                <article class="project-card reveal" data-tilt>
+                    <div class="project-number">01</div>
+                    <div>
+                        <p class="project-type">Computer vision</p>
+                        <h3>Attendance using Face Recognition</h3>
+                        <p>Real-time face-recognition attendance workflow using Python, OpenCV, and Pandas, with frontend integration and system functionality support.</p>
+                        <ul>
+                            <li>Python</li>
+                            <li>OpenCV</li>
+                            <li>Pandas</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="project-card reveal" data-tilt>
+                    <div class="project-number">02</div>
+                    <div>
+                        <p class="project-type">Utility product</p>
+                        <h3>Image to PDF Converter</h3>
+                        <p>Upload images, process them, and convert them into downloadable PDF files with JavaScript and Python PDF tooling.</p>
+                        <ul>
+                            <li>JavaScript</li>
+                            <li>Python</li>
+                            <li>PDF tools</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="project-card reveal" data-tilt>
+                    <div class="project-number">03</div>
+                    <div>
+                        <p class="project-type">Machine learning</p>
+                        <h3>Video Anomaly Detection</h3>
+                        <p>Custom model for unusual pattern identification in video frames with real-time prediction and alert generation.</p>
+                        <ul>
+                            <li>Random Forest</li>
+                            <li>OpenCV</li>
+                            <li>Python</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="project-card reveal" data-tilt>
+                    <div class="project-number">04</div>
+                    <div>
+                        <p class="project-type">Full stack</p>
+                        <h3>CampusHire Job Portal</h3>
+                        <p>Java Spring Boot job portal connecting students and recruiters with authentication, job posting, application tracking, REST APIs, and MySQL persistence.</p>
+                        <ul>
+                            <li>Spring Boot</li>
+                            <li>Hibernate</li>
+                            <li>MySQL</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="project-card reveal" data-tilt>
+                    <div class="project-number">05</div>
+                    <div>
+                        <p class="project-type">Sports analytics</p>
+                        <h3>IPL Match Winner Prediction System</h3>
+                        <p>ML platform for pre-match and live win-probability predictions using historical and live match data, FastAPI, React, Recharts, Scikit-learn, and XGBoost.</p>
+                        <ul>
+                            <li>FastAPI</li>
+                            <li>React</li>
+                            <li>XGBoost</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="vault-section content-zone" id="vault" data-zone="Artifact Vault">
+            <div class="section-heading centered reveal">
+                <p>Mission 04</p>
+                <h2>Artifact vault</h2>
+            </div>
+            <div class="vault-grid">
+                <article class="vault-card reveal" data-tilt>
+                    <span>Elite + Silver</span>
+                    <h3>NPTEL Cloud Computing</h3>
+                </article>
+                <article class="vault-card reveal" data-tilt>
+                    <span>Coursera</span>
+                    <h3>SQL for Data Analysis - UC Davis</h3>
+                </article>
+                <article class="vault-card reveal" data-tilt>
+                    <span>In progress</span>
+                    <h3>Machine Learning Specialization - Stanford Online</h3>
+                </article>
+                <article class="vault-card reveal" data-tilt>
+                    <span>Data viz</span>
+                    <h3>Empowering Business with Effective Insights</h3>
+                </article>
+            </div>
+        </section>
+
+        <section class="contact-section content-zone" id="contact" data-zone="Final Gate">
+            <div class="contact-card reveal" data-tilt>
+                <p class="eyebrow">Final gate</p>
+                <h2>Let us build the next intelligent world.</h2>
+                <p>I am open to AI, machine-learning, backend, data-science, and creative web opportunities.</p>
+                <div class="contact-links">
+                    <a href="mailto:tushar.23bai10551@vitbhopal.ac.in">Email</a>
+                    <a href="tel:+918122061903">Phone</a>
+                    <a href="https://www.linkedin.com/in/tushar-kumar-tiwari-2b4946383/" target="_blank" rel="noreferrer">LinkedIn</a>
+                    <a href="https://github.com/TusharCodeup" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
